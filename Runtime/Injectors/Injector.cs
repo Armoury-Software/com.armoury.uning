@@ -1,7 +1,5 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 
 namespace Armoury.UI.Injectors
 {
@@ -138,27 +136,51 @@ namespace Armoury.UI.Injectors
     [System.Serializable]
     public abstract class Provider : IProviderCollection
     {
-        [field: SerializeField, OnValueChanged(nameof(OnIsTypedChanged))]
-        public bool IsTyped { get; set; }
-
-        [field: SerializeField, HideIf(nameof(IsTyped))]
-        public string StringToken { get; set; }
+        [SerializeField]
+        private bool _isTyped;
         
-        [field: OdinSerialize, ShowIf(nameof(IsTyped))]
-        public System.Type TypeToken { get; set; }
+        [SerializeField]
+        private string _stringToken;
+        
+        [SerializeField, TypeToken]
+        private string _typeTokenName;
+
+        public bool IsTyped
+        {
+            get => _isTyped;
+            set
+            {
+                if (_isTyped == value)
+                    return;
+
+                _isTyped = value;
+                OnIsTypedChanged();
+            }
+        }
+
+        public string StringToken
+        {
+            get => _stringToken;
+            set => _stringToken = value;
+        }
+
+        public System.Type TypeToken
+        {
+            get => string.IsNullOrEmpty(_typeTokenName)
+                ? null
+                : System.Type.GetType(_typeTokenName, throwOnError: false);
+
+            set => _typeTokenName = value?.AssemblyQualifiedName;
+        }
 
         public abstract T Resolve<T>(Injector injector);
 
         private void OnIsTypedChanged()
         {
-            if (!IsTyped)
-            {
-                TypeToken = null;
-            }
-            else
-            {
+            if (IsTyped)
                 StringToken = null;
-            }
+            else
+                TypeToken = null;
         }
 
         public IEnumerable<Provider> Get()

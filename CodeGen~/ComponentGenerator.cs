@@ -255,6 +255,7 @@ namespace Armoury.UniNg.CodeGen
                         {{GenerateParentInputBindingsMetadata(parentBindings, componentSymbol, bindingAttributeSymbol, unityObjectSymbol)}}
                         #endif
                         
+                        [global::System.SerializableAttribute]
                         public sealed class Provider : {{ComponentMetadataFullyQualifiedName}}<{{componentFullName}}>.Provider { }
                     }
                 {{GenerateNamespaceEnd(namespaceName)}}

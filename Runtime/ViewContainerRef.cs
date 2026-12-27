@@ -5,6 +5,7 @@ using Armoury.UI.Markers;
 using Armoury.UI.Markers.Elemental;
 using Armoury.UI.Markers.Structural;
 using Unity.Properties;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Armoury.UI
@@ -14,6 +15,7 @@ namespace Armoury.UI
     
     // TODO: ViewContainerRefs should get destroyed eventually. When this happens, child ViewContainerRefs should also be destroyed, ..
     // TODO: .. along with their injectors
+    [NoAutoStaticsCleanup]
     public class ViewContainerRef : Injectable
     {
         /// <summary>
@@ -123,6 +125,7 @@ namespace Armoury.UI
             );
         }
         
+        [NoAutoStaticsCleanup]
         private static readonly System.Reflection.MethodInfo InstanceCreateComponentMethod =
             typeof(ViewContainerRef)
                 .GetMethod(

@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UIElements;
 using Armoury.UI.Injectors;
-using Sirenix.OdinInspector;
 
 namespace Armoury.UI
 {

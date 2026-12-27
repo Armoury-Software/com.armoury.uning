@@ -7,13 +7,18 @@ namespace Armoury.UI
     {
         public ElementRef(VisualElement element, Injector injector) : base(element, injector) { }
         
+        [System.Serializable]
         public new class Provider : ValueProvider<ElementRef>
         {
-            public Provider(ElementRef elementRef)
+            public Provider()
             {
-                Value = elementRef;
                 IsTyped = true;
                 TypeToken = typeof(ElementRef);
+            }
+
+            public Provider(ElementRef elementRef) : this()
+            {
+                Value = elementRef;
             }
         }
     }
@@ -29,13 +34,18 @@ namespace Armoury.UI
 
         protected override void OnInjected() { }
         
+        [System.Serializable]
         public class Provider : ValueProvider<ElementRef<T>>
         {
-            public Provider(ElementRef<T> elementRef)
+            public Provider()
             {
-                Value = elementRef;
                 IsTyped = true;
                 TypeToken = typeof(ElementRef<T>);
+            }
+
+            public Provider(ElementRef<T> elementRef) : this()
+            {
+                Value = elementRef;
             }
         }
     }

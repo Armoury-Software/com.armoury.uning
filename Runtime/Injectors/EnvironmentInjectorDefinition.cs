@@ -1,14 +1,12 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 
 namespace Armoury.UI.Injectors
 {
     [CreateAssetMenu(fileName = "My Environment Injector", menuName = "UniNg/Injector/Environment Injector Definition")]
-    public class EnvironmentInjectorDefinition : SerializedScriptableObject, IProviderCollection
+    public class EnvironmentInjectorDefinition : ScriptableObject, IProviderCollection
     {
-        [BoxGroup("Providers"), HideLabel, ListDrawerSettings(DefaultExpandedState = true), OdinSerialize]
+        [SerializeReference]
         public List<IProviderCollection> Providers = new();
 
         public void InjectInto(Injector injector)

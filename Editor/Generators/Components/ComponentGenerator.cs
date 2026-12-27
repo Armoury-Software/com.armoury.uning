@@ -28,7 +28,7 @@ namespace Armoury.UI.Editor.Generators
             var path = AssetDatabase.GenerateUniqueAssetPath(folder + $"/{DefaultName}.cs");
 
             ProjectWindowUtil.StartNameEditingIfProjectWindowExists(
-                0,
+                EntityId.None,
                 ScriptableObject.CreateInstance<ComponentGeneratorAction>(),
                 path,
                 AssetDatabase.LoadAssetAtPath<Texture2D>(ComponentIconPath),
@@ -366,7 +366,7 @@ public sealed partial class {componentName} : Component
 
             field.SetValue(metadata, uxmlAsset);
 
-            return field.GetValue(metadata) == uxmlAsset;
+            return (VisualTreeAsset) field.GetValue(metadata) == uxmlAsset;
         }
 
         private static bool TrySetValueProviderValue(
@@ -437,13 +437,9 @@ public sealed partial class {componentName} : Component
 
         private static System.Type FindType(string fullName)
         {
-            var assemblies = System.AppDomain.CurrentDomain.GetAssemblies();
-
-            for (var i = 0; i < assemblies.Length; i++)
+            foreach (var type in TypeCache.GetTypesDerivedFrom<Provider>())
             {
-                var type = assemblies[i].GetType(fullName);
-
-                if (type != null)
+                if (type.FullName == fullName)
                     return type;
             }
 
@@ -461,9 +457,12 @@ public sealed partial class {componentName} : Component
         }
     }
     
-    public sealed class ComponentGeneratorAction : EndNameEditAction
+    public sealed class ComponentGeneratorAction : AssetCreationEndAction
     {
-        public override void Action(int instanceId, string pathName, string resourceFile)
+        public override void Action(
+            EntityId entityId,
+            string pathName,
+            string resourceFile)
         {
             ComponentGenerator.CreateFiles(pathName);
         }

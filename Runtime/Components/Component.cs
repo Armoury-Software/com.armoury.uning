@@ -25,12 +25,14 @@ namespace Armoury.UI
 
         public ComponentMetadata() : this(null) { }
 
+        [System.Serializable]
         public abstract class Provider : ValueProvider<ComponentMetadata<T>>
         {
-            public Provider()
+            protected Provider()
             {
                 IsTyped = true;
                 TypeToken = typeof(ComponentMetadata<T>);
+                Value = new ComponentMetadata<T>();
             }
         }
     }

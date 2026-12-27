@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Unity.Properties;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -305,6 +306,7 @@ namespace Armoury.UI.Markers
         }
     }
     
+    [NoAutoStaticsCleanup]
     public static class ComponentInputRegistry
     {
         private static readonly Dictionary<System.Type, InputDescriptor[]> InputsByType = new();
@@ -433,6 +435,7 @@ namespace Armoury.UI.Markers
         }
     }
     
+    [NoAutoStaticsCleanup]
     public static class ParentBindingRegistry
     {
         private static readonly Dictionary<System.Type, ParentBindingDescriptor[]> BindingsByType = new();

@@ -59,13 +59,18 @@ namespace Armoury.UI
         
         protected override void OnInjected() { }
         
+        [Serializable]
         public class Provider : ValueProvider<DirectiveRef<TDirective>>
         {
-            public Provider(DirectiveRef<TDirective> directiveRef)
+            public Provider()
             {
-                Value = directiveRef;
                 IsTyped = true;
                 TypeToken = typeof(DirectiveRef<TDirective>);
+            }
+
+            public Provider(DirectiveRef<TDirective> directiveRef) : this()
+            {
+                Value = directiveRef;
             }
         }
     }

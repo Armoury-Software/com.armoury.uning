@@ -14,13 +14,18 @@ namespace Armoury.UI.Dialog
             Injector.Resolve<DialogService>(typeof(DialogService)).CloseLatest();
         }
         
+        [System.Serializable]
         public class Provider : ValueProvider<DialogRef>
         {
-            public Provider(DialogRef dialogRef)
+            public Provider()
             {
-                Value = dialogRef;
                 IsTyped = true;
                 TypeToken = typeof(DialogRef);
+            }
+
+            public Provider(DialogRef dialogRef) : this()
+            {
+                Value = dialogRef;
             }
         }
         
