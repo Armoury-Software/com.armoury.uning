@@ -54,6 +54,8 @@ namespace Armoury.UI
             _injector = new Injector();
             
             _injector.Inject(new MBProvider(gameObject));
+            _injector.Inject(new AnyObjectByTypeProvider());
+            
             _injector.Inject(
                 new ElementRef.Provider(new ElementRef(_document.rootVisualElement, _injector))
             );

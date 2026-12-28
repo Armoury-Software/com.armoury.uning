@@ -110,6 +110,7 @@ namespace Armoury.UI.Injectors
 
             throw new System.Exception($"Could not injector-resolve for ({type})");
         }
+        public T ResolveSceneObject<T>() where T : Object => Resolve<T>(typeof(AnyObjectByTypeProvider));
     }
 
     [System.Serializable] public sealed class StringProvider : ValueProvider<string> { }
@@ -130,6 +131,39 @@ namespace Armoury.UI.Injectors
             }
             
             throw new System.Exception($"Could not provider-resolve for ({typeof(T)})");
+        }
+    }
+    
+    public sealed class AnyObjectByTypeProvider : Provider
+    {
+        public AnyObjectByTypeProvider()
+        {
+            IsTyped = true;
+            TypeToken = typeof(AnyObjectByTypeProvider);
+        }
+
+        public override T Resolve<T>(Injector injector)
+        {
+            var type = typeof(T);
+
+            if (!typeof(Object).IsAssignableFrom(type))
+            {
+                throw new System.InvalidOperationException(
+                    $"Type '{type}' must derive from UnityEngine.Object."
+                );
+            }
+
+            var obj = Object.FindAnyObjectByType(type);
+
+            if (obj != null && obj is T value)
+            {
+                return value;
+            }
+
+            throw new System.Exception(
+                $"Could not provider-resolve for ({type}) " +
+                "(AnyObjectByTypeProvider)"
+            );
         }
     }
 

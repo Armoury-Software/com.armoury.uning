@@ -27,7 +27,7 @@ namespace Armoury.UI
         
         protected Directive(Injector injector) : base(injector) { }
         
-        private void NotifyChange([CallerMemberName] string propertyName = "")
+        protected void NotifyChange([CallerMemberName] string propertyName = "")
         {
             propertyChanged?.Invoke(
                 this,
