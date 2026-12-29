@@ -181,8 +181,6 @@ namespace Armoury.UI
             ViewContainerRef closestUpperLevelInstance
         )
         {
-            ViewContainerRef childLevelInstance = null;
-
             var i = 0;
 
             while (i < parent.hierarchy.childCount)
@@ -296,6 +294,8 @@ namespace Armoury.UI
                     continue;
                 }
 
+                ViewContainerRef childLevelInstance = null;
+                
                 ScaffoldChildren(
                     parent: child,
                     currentLevelInstance: ref childLevelInstance,
