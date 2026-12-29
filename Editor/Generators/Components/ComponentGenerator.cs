@@ -305,10 +305,7 @@ public sealed partial class {componentName} : Component
             var asset = ScriptableObject.CreateInstance<EnvironmentInjectorDefinition>();
             asset.name = pending.ProvidersName;
 
-            if (asset.Providers == null)
-                asset.Providers = new System.Collections.Generic.List<IProviderCollection>();
-
-            asset.Providers.Add(provider);
+            asset.AddProvider(provider);
             
             var metadataType = typeof(ComponentMetadata<>).MakeGenericType(
                 componentType
