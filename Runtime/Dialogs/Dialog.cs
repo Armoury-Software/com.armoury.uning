@@ -201,6 +201,7 @@ namespace Armoury.UI.Dialog
         protected override void OnInjected() { }
         
         // ReSharper disable once UnusedType.Global
+        [System.Serializable]
         public class Provider : Armoury.UI.Injectors.Provider
         {
             private DialogService _service;
